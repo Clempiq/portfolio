@@ -71,20 +71,20 @@ export function Pikool({ level }) {
         </ExtLink>
       </div>
       <div className="on-dark relative overflow-hidden rounded-[32px] bg-gradient-to-b from-[#4b288c] via-[#2a1650] to-night px-6 pb-10 pt-10 sm:px-10 lg:sticky lg:top-28 lg:self-start">
-        <p className="text-center font-display text-[15px] font-semibold text-white/85">Choisis ton niveau, réponds, empoche les points.</p>
+        <p className="text-center font-display text-[15px] font-semibold text-white/85">Tes amis jugent, tu empoches les points.</p>
         <div className="mt-8 flex items-start justify-center gap-4 sm:gap-6">
           <PhoneFrame
-            src="/img/pikool-niveaux.webp"
+            src="/img/pikool-reponse.webp"
             width={421}
             height={762}
-            alt="Écran de Pikool : le joueur choisit son niveau, de 1 Facile à 10 Légende, sur le thème des films cultes."
+            alt="Écran de Pikool : la réponse s’affiche et les amis jugent si le joueur a bien répondu."
             className="w-[47%] max-w-[230px] ring-1 ring-white/15"
           />
           <PhoneFrame
-            src="/img/pikool-question.webp"
+            src="/img/pikool-points.webp"
             width={421}
             height={762}
-            alt="Écran de Pikool : une question de niveau 5 sur Taxi Driver, avec son compte à rebours."
+            alt="Écran de Pikool : le joueur empoche 5 points."
             className="mt-14 w-[47%] max-w-[230px] ring-1 ring-white/15"
           />
         </div>

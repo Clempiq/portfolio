@@ -77,7 +77,7 @@ export const hero = {
   lead:
     'Je deviens Product Owner. J’arrive avec sept ans de service en salle, un an de code React, un an de design d’interfaces et une app à moi sur le Play Store.',
   rules:
-    'Ce portfolio se parcourt comme une partie de Pikool, mon app de quiz : dix niveaux, du plus facile au plus pointu. Réponds aux questions en chemin, ou lis simplement.',
+    'Ce portfolio se joue comme Pikool : dix niveaux, du plus facile au plus pointu, avec une question à chaque niveau. Commence où tu veux, ou descends simplement.',
 }
 
 export const enBref = {

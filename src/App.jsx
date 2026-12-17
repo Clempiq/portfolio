@@ -90,35 +90,10 @@ function Header({ current, good }) {
   )
 }
 
-function LadderCard() {
+function HeroPhone({ src, alt, className = '' }) {
   return (
-    <div className="on-dark frame-shadow rounded-[34px] bg-gradient-to-b from-[#4b288c] via-[#2c1755] to-night p-3 sm:p-5">
-      <div className="rounded-[26px] bg-[#2b2249] px-4 pb-4 pt-5 sm:px-6">
-        <div className="text-center">
-          <p className="text-[13px] tracking-[0.06em] text-white/60">C’est au tour de</p>
-          <p className="mt-1 font-display text-[30px] font-bold leading-none text-violet">toi</p>
-          <p className="mt-3 text-[15px] text-white/70">Quel est ton niveau sur…</p>
-          <p className="mt-0.5 text-[21px] font-bold text-white">Clément ?</p>
-        </div>
-        <nav aria-label="Sommaire">
-          <ol className="mt-5 space-y-[6px]">
-            {levels.map((l, i) => (
-              <li key={l.n}>
-                <a
-                  href={`#${l.id}`}
-                  className="ladder-bar flex h-[38px] items-center rounded-[10px] px-4"
-                  style={{ background: l.color, color: l.on, '--i': i }}
-                >
-                  <span className="w-8 font-display text-[15px] font-bold tabular-nums">{l.n}</span>
-                  <span className="font-semibold">{l.name}</span>
-                  <span className="ml-auto pl-3 text-right text-[13px] font-semibold opacity-80">{l.title}</span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      </div>
-      <p className="px-3 pb-2 pt-4 text-[14px] leading-relaxed text-white/75">{hero.rules}</p>
+    <div className={`absolute rounded-[30px] bg-[#0d0816] p-[6px] shadow-[0_40px_80px_-30px_rgba(10,4,30,0.9)] ring-1 ring-white/15 ${className}`}>
+      <img src={src} alt={alt} width={818} height={1480} className="block h-auto w-full rounded-[24px]" />
     </div>
   )
 }
@@ -128,7 +103,7 @@ function Hero() {
     <section
       id="top"
       data-level="0"
-      className="mx-auto grid max-w-[1200px] gap-14 px-5 pb-20 pt-12 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:pb-28 lg:pt-10"
+      className="mx-auto grid max-w-[1200px] gap-14 px-5 pb-16 pt-12 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:pb-20 lg:pt-14"
     >
       <div>
         <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-paper px-4 py-1.5 text-[14px] font-semibold">
@@ -153,7 +128,63 @@ function Hero() {
           </a>
         </div>
       </div>
-      <LadderCard />
+
+      <figure className="on-dark relative aspect-[1/1.02] w-full overflow-hidden rounded-[36px] bg-gradient-to-b from-[#4b288c] via-[#2c1755] to-night">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{ background: 'radial-gradient(60% 45% at 50% 38%, rgba(154,116,255,0.35), transparent 70%)' }}
+        />
+        <HeroPhone
+          src="/img/hero-question.webp"
+          alt="Pikool : une question de niveau 5 sur le film Taxi Driver, avec son compte à rebours."
+          className="right-[7%] top-[13%] w-[40%] rotate-[7deg]"
+        />
+        <HeroPhone
+          src="/img/hero-niveaux.webp"
+          alt="Pikool : le joueur choisit son niveau sur le thème des films cultes, de 1 Facile à 10 Légende."
+          className="left-[9%] top-[7%] z-10 w-[46%] -rotate-[3deg]"
+        />
+        <figcaption className="absolute bottom-5 left-5 right-5 z-20 flex items-center gap-3 rounded-[18px] bg-white/95 px-4 py-3 text-ink shadow-lg sm:bottom-6 sm:left-6 sm:right-auto">
+          <img src="/img/pikool-logo.webp" alt="" width={112} height={84} className="h-7 w-auto" />
+          <span className="text-[14px] leading-snug">
+            <strong className="block">Pikool, mon app de quiz</strong>
+            <span className="text-muted">6{'\u202f'}570 questions, sur Google Play</span>
+          </span>
+        </figcaption>
+      </figure>
+    </section>
+  )
+}
+
+function Sommaire() {
+  return (
+    <section aria-labelledby="sommaire-titre" className="mx-auto max-w-[1200px] px-5 pb-20 sm:px-8 lg:pb-24">
+      <div className="grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <h2 id="sommaire-titre" className="font-display text-[clamp(1.5rem,2.6vw,2.1rem)] font-bold leading-tight tracking-[-0.02em]">
+          Quel est ton niveau sur Clément{'\u202f'}?
+        </h2>
+        <p className="leading-relaxed text-muted lg:justify-self-end lg:text-right">{hero.rules}</p>
+      </div>
+      <nav aria-label="Sommaire" className="mt-8">
+        <ol className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+          {levels.map((l, i) => (
+            <li key={l.n}>
+              <a
+                href={`#${l.id}`}
+                className="level-tile flex h-full min-h-[112px] flex-col justify-between rounded-[18px] p-4"
+                style={{ background: l.color, color: l.on, '--i': i }}
+              >
+                <span className="flex items-baseline gap-2">
+                  <span className="font-display text-[22px] font-bold tabular-nums">{l.n}</span>
+                  <span className="text-[14px] font-semibold opacity-80">{l.name}</span>
+                </span>
+                <span className="mt-5 font-semibold leading-tight">{l.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
     </section>
   )
 }
@@ -227,6 +258,7 @@ export default function App() {
       <Header current={current} good={good} />
       <main>
         <Hero />
+        <Sommaire />
         {levels.map((l) => {
           const c = content[l.n]
           return (
